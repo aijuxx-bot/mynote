@@ -2,145 +2,229 @@
 <html lang="zh-HK">
 <head>
     <meta charset="UTF-8">
-    <!-- 確保在手機畫面上顯示比例正確 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的極簡記事本</title>
+    <title>文青圓體留言板</title>
     <style>
-        /* CSS：負責外觀設計 */
+        /* 🎨 全新優化：極致圓滑字體與可愛圓角設計 */
         body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f9;
+            /* 💡 核心：調用系統最圓滑、最無邊角的圓體字型 */
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang HK", "Helvetica Neue", "Microsoft JhengHei", sans-serif, "Apple Color Emoji";
+            background: linear-gradient(135deg, #f5efe6 0%, #e8dec9 100%);
             margin: 0;
-            padding: 20px;
+            padding: 30px 15px;
+            min-height: 100vh;
+            color: #4a3f35;
+            -webkit-font-smoothing: antialiased;
         }
         .container {
-            max-width: 500px;
+            max-width: 550px;
             margin: 0 auto;
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            background: rgba(255, 255, 255, 0.96);
+            padding: 35px 30px;
+            /* 🔴 加大整體外框圓角 */
+            border-radius: 28px;
+            box-shadow: 0 12px 40px rgba(163, 145, 119, 0.25);
+            backdrop-filter: blur(5px);
         }
-        h2 { text-align: center; color: #333; }
+        h2 { 
+            text-align: center; 
+            color: #5c4e40; 
+            margin-top: 0;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 25px;
+        }
+        .input-group {
+            background: #fdfbf7;
+            padding: 24px;
+            /* 🔴 加大輸入區域圓角 */
+            border-radius: 22px;
+            border: 1px solid #eadecc;
+            margin-bottom: 30px;
+        }
         input, textarea {
             width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 5px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            border: 1px solid #dfd3c3;
+            /* 🔴 輸入框全部變圓角 */
+            border-radius: 16px;
             box-sizing: border-box;
+            background-color: #fff;
+            color: #4a3f35;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #a8947e;
+            box-shadow: 0 0 0 3px rgba(168, 148, 126, 0.15);
         }
         button {
             width: 100%;
-            padding: 12px;
-            background-color: #007bff;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        button:hover { background-color: #0056b3; }
-        .note-list { margin-top: 20px; }
-        .note-item {
-            background: #f9f9f9;
             padding: 15px;
-            border-left: 5px solid #007bff;
-            margin-bottom: 10px;
-            border-radius: 3px;
-            position: relative;
-        }
-        .note-item h4 { margin: 0 0 5px 0; color: #222; }
-        .note-item p { margin: 0; color: #666; font-size: 14px; }
-        .delete-btn {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            background: #ff4d4d;
+            background: linear-gradient(135deg, #8e7f6f 0%, #6d5d4b 100%);
             color: white;
             border: none;
-            padding: 5px 10px;
-            border-radius: 3px;
+            /* 🔴 按鈕變超圓滑 */
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: inherit;
             cursor: pointer;
-            width: auto;
-            font-size: 12px;
+            box-shadow: 0 4px 15px rgba(109, 93, 75, 0.2);
+            transition: transform 0.2s, opacity 0.2s;
+            letter-spacing: 1px;
+        }
+        button:hover { opacity: 0.95; }
+        button:active { transform: scale(0.98); }
+
+        .board-divider {
+            text-align: center;
+            margin: 30px 0 20px 0;
+            font-size: 13px;
+            color: #a8947e;
+            position: relative;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+        .board-divider::before, .board-divider::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 25%;
+            height: 1px;
+            background: #eadecc;
+        }
+        .board-divider::before { left: 0; }
+        .board-divider::after { right: 0; }
+
+        /* 💬 留言卡片樣式 */
+        .message-list { 
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .message-item {
+            background: white;
+            padding: 22px;
+            /* 🔴 留言卡片也換上圓滑大圓角 */
+            border-radius: 18px;
+            border: 1px solid #eee8dd;
+            box-shadow: 0 4px 12px rgba(163, 145, 119, 0.05);
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #f0e9df;
+            padding-bottom: 10px;
+        }
+        .message-title { 
+            font-weight: 700; /* 字體加粗，讓圓體更有肉感、更可愛 */
+            color: #8e7f6f;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+        .message-time { 
+            color: #bfae99; 
+            font-size: 11px; 
+            font-weight: 500;
+        }
+        .message-content { 
+            color: #3d352e;
+            font-size: 15px; 
+            line-height: 1.7; /* 適度行距，閱讀更圓潤流暢 */
+            white-space: pre-wrap; 
+            font-weight: 500; /* 微加粗，彰顯圓體飽滿線條 */
+            letter-spacing: 0.3px;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h2>📝 簡易記事本</h2>
+    <h2>📜 留聲歲月留言板</h2>
     
     <!-- 輸入區域 -->
-    <input type="text" id="noteTitle" placeholder="輸入筆記標題...">
-    <textarea id="noteContent" rows="4" placeholder="輸入筆記內容..."></textarea>
-    <button onclick="addNote()">儲存筆記</button>
+    <div class="input-group">
+        <input type="text" id="msgTitle" placeholder="你的筆名 / 留言主題...">
+        <textarea id="msgContent" rows="4" placeholder="寫下你想留下的說話..."></textarea>
+        <button onclick="addMessage()">發佈留言</button>
+    </div>
 
-    <!-- 顯示筆記列表 -->
-    <div class="note-list" id="noteList"></div>
+    <div class="board-divider">✨ 歷史留言 ✨</div>
+
+    <!-- 顯示留言列表 -->
+    <div class="message-list" id="messageList"></div>
 </div>
 
 <script>
-    // JavaScript：負責運作邏輯
+    document.addEventListener("DOMContentLoaded", loadMessages);
 
-    // 網頁一打開，立刻讀取舊筆記
-    document.addEventListener("DOMContentLoaded", loadNotes);
-
-    // 1. 儲存筆記功能
-    function addNote() {
-        const title = document.getElementById("noteTitle").value;
-        const content = document.getElementById("noteContent").value;
+    // 1. 發佈留言
+    function addMessage() {
+        const title = document.getElementById("msgTitle").value.trim();
+        const content = document.getElementById("msgContent").value.trim();
 
         if (!title || !content) {
-            alert("請填寫標題和內容！");
+            alert("請填寫名字和內容啊！");
             return;
         }
 
-        // 建立筆記物件
-        const note = {
+        const now = new Date();
+        const timeString = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+        const message = {
             id: Date.now(),
             title: title,
-            content: content
+            content: content,
+            time: timeString
         };
 
-        // 拿取舊數據，加入新數據，再塞回 LocalStorage
-        let notes = JSON.parse(localStorage.getItem("myNotes")) || [];
-        notes.push(note);
-        localStorage.setItem("myNotes", JSON.stringify(notes));
+        let messages = JSON.parse(localStorage.getItem("myBoardMessages")) || [];
+        messages.push(message);
+        localStorage.setItem("myBoardMessages", JSON.stringify(messages));
 
-        // 清空輸入框並重新整理列表
-        document.getElementById("noteTitle").value = "";
-        document.getElementById("noteContent").value = "";
-        loadNotes();
+        document.getElementById("msgTitle").value = "";
+        document.getElementById("msgContent").value = "";
+        loadMessages();
     }
 
-    // 2. 顯示筆記功能
-    function loadNotes() {
-        const noteList = document.getElementById("noteList");
-        noteList.innerHTML = ""; // 先清空舊畫面
+    // 2. 顯示留言
+    function loadMessages() {
+        const messageList = document.getElementById("messageList");
+        messageList.innerHTML = ""; 
 
-        let notes = JSON.parse(localStorage.getItem("myNotes")) || [];
+        let messages = JSON.parse(localStorage.getItem("myBoardMessages")) || [];
 
-        notes.forEach(note => {
-            const noteDiv = document.createElement("div");
-            noteDiv.className = "note-item";
-            noteDiv.innerHTML = `
-                <h4>${note.title}</h4>
-                <p>${note.content}</p>
-                <button class="delete-btn" onclick="deleteNote(${note.id})">刪除</button>
+        messages.reverse().forEach(msg => {
+            const msgDiv = document.createElement("div");
+            msgDiv.className = "message-item";
+            
+            msgDiv.innerHTML = `
+                <div class="message-header">
+                    <span class="message-title">✍️ ${escapeHTML(msg.title)}</span>
+                    <span class="message-time">${msg.time}</span>
+                </div>
+                <div class="message-content">${escapeHTML(msg.content)}</div>
             `;
-            noteList.appendChild(noteDiv);
+            messageList.appendChild(msgDiv);
         });
     }
 
-    // 3. 刪除筆記功能
-    function deleteNote(id) {
-        let notes = JSON.parse(localStorage.getItem("myNotes")) || [];
-        // 過濾掉被刪除的那條筆記
-        notes = notes.filter(note => note.id !== id);
-        localStorage.setItem("myNotes", JSON.stringify(notes));
-        loadNotes(); // 重新整理
+    // XSS 防禦
+    function escapeHTML(str) {
+        return str.replace(/[&<>'"]/g, 
+            tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+        );
     }
 </script>
 
