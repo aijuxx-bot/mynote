@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <!-- 確保在手機畫面上顯示比例正確 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的極簡記事本</title>
+    <style>
+        /* CSS：負責外觀設計 */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h2 { text-align: center; color: #333; }
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover { background-color: #0056b3; }
+        .note-list { margin-top: 20px; }
+        .note-item {
+            background: #f9f9f9;
+            padding: 15px;
+            border-left: 5px solid #007bff;
+            margin-bottom: 10px;
+            border-radius: 3px;
+            position: relative;
+        }
+        .note-item h4 { margin: 0 0 5px 0; color: #222; }
+        .note-item p { margin: 0; color: #666; font-size: 14px; }
+        .delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+            width: auto;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>📝 簡易記事本</h2>
+    
+    <!-- 輸入區域 -->
+    <input type="text" id="noteTitle" placeholder="輸入筆記標題...">
+    <textarea id="noteContent" rows="4" placeholder="輸入筆記內容..."></textarea>
+    <button onclick="addNote()">儲存筆記</button>
+
+    <!-- 顯示筆記列表 -->
+    <div class="note-list" id="noteList"></div>
+</div>
+
+<script>
+    // JavaScript：負責運作邏輯
+
+    // 網頁一打開，立刻讀取舊筆記
+    document.addEventListener("DOMContentLoaded", loadNotes);
+
+    // 1. 儲存筆記功能
+    function addNote() {
+        const title = document.getElementById("noteTitle").value;
+        const content = document.getElementById("noteContent").value;
+
+        if (!title || !content) {
+            alert("請填寫標題和內容！");
+            return;
+        }
+
+        // 建立筆記物件
+        const note = {
+            id: Date.now(),
+            title: title,
+            content: content
+        };
+
+        // 拿取舊數據，加入新數據，再塞回 LocalStorage
+        let notes = JSON.parse(localStorage.getItem("myNotes")) || [];
+        notes.push(note);
+        localStorage.setItem("myNotes", JSON.stringify(notes));
+
+        // 清空輸入框並重新整理列表
+        document.getElementById("noteTitle").value = "";
+        document.getElementById("noteContent").value = "";
+        loadNotes();
+    }
+
+    // 2. 顯示筆記功能
+    function loadNotes() {
+        const noteList = document.getElementById("noteList");
+        noteList.innerHTML = ""; // 先清空舊畫面
+
+        let notes = JSON.parse(localStorage.getItem("myNotes")) || [];
+
+        notes.forEach(note => {
+            const noteDiv = document.createElement("div");
+            noteDiv.className = "note-item";
+            noteDiv.innerHTML = `
+                <h4>${note.title}</h4>
+                <p>${note.content}</p>
+                <button class="delete-btn" onclick="deleteNote(${note.id})">刪除</button>
+            `;
+            noteList.appendChild(noteDiv);
+        });
+    }
+
+    // 3. 刪除筆記功能
+    function deleteNote(id) {
+        let notes = JSON.parse(localStorage.getItem("myNotes")) || [];
+        // 過濾掉被刪除的那條筆記
+        notes = notes.filter(note => note.id !== id);
+        localStorage.setItem("myNotes", JSON.stringify(notes));
+        loadNotes(); // 重新整理
+    }
+</script>
+
+</body>
+</html>
